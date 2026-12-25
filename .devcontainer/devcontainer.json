@@ -1,0 +1,14 @@
+{
+  "name": "Niliu Studio Cloud",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/app",
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": { "label": "Niliu Studio", "visibility": "public", "onAutoForward": "notify" }
+  },
+  "postStartCommand": "bash -lc 'cd /app && (pgrep -f \"server/index.mjs\" >/dev/null || (nohup node server/index.mjs > /tmp/niliu-server.log 2>&1 &))'",
+  "remoteUser": "root"
+}
